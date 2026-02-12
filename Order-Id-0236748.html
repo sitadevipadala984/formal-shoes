@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Valentine Surprise 💖</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9aa2, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  width: 90%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fade 0.8s ease;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 22px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-150px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="card" id="card">
+  <h1>💝 Just wait</h1>
+  <p id="countdownText"></p>
+</div>
+
+<script>
+const card = document.getElementById("card");
+
+// 🌟 COUNTDOWN
+const targetDate = new Date("Feb 14, 2026 00:00:00").getTime();
+
+const timer = setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    clearInterval(timer);
+    showSurpriseIntro();
+    return;
+  }
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("countdownText").innerHTML = `
+    ⏳ ${d}d ${h}h ${m}m ${s}s <br><br>
+    <strong>Sai Vivek 💕<br>
+    You have a surprise from Sitamma 💖</strong>
+  `;
+}, 1000);
+
+// 🎁 SURPRISE INTRO
+function showSurpriseIntro() {
+  card.innerHTML = `
+    <h1>🎁 Surprise Unlocked!</h1>
+    <p>Before we begin…<br>
+    Just remember one thing 🥰</p>
+    <button class="yes" onclick="q1()">Continue 💕</button>
+  `;
+}
+
+// ❓ QUESTIONS FLOW
+function q1() {
+  card.innerHTML = `
+    <h1>❤️ Question 1</h1>
+    <p>Do you love me? 🥹</p>
+    <button class="yes" onclick="q2()">Yes 💕</button>
+    <button class="no" onmouseover="moveNo(this)">No 🙈</button>
+  `;
+}
+
+function q2() {
+  card.innerHTML = `
+    <h1>🥰 Question 2</h1>
+    <p>Are you happy when we are together? 🌸</p>
+    <button class="yes" onclick="q3()">Always 😄</button>
+    <button class="no" onmouseover="moveNo(this)">Sometimes 😜</button>
+  `;
+}
+
+function q3() {
+  card.innerHTML = `
+    <h1>💍 Question 3</h1>
+    <p>Will you always choose us & our families together? 🤍</p>
+    <button class="yes" onclick="showLetter()">Forever ❤️</button>
+    <button class="no" onmouseover="moveNo(this)">Hmm 🤭</button>
+  `;
+}
+
+// 🏃 NO BUTTON RUNS
+function moveNo(btn) {
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 70 + "%";
+  btn.style.top = Math.random() * 70 + "%";
+}
+
+// 💌 LOVE LETTER
+function showLetter() {
+  card.innerHTML = `
+    <h1>My Love, Sai Vivek ❤️</h1>
+    <p style="font-size:19px">
+    I truly believe destiny knew exactly what it was doing
+    when it brought you into my life ✨<br><br>
+
+    From strangers to something so deep and meaningful,
+    loving you has become my safe place 🥹<br><br>
+
+    What makes my heart even fuller is knowing that
+    we don’t just choose each other,
+    but we choose to respect, value,
+    and prioritize both our families along with our happiness 🤍<br><br>
+
+    With you, love feels calm.
+    With you, life feels lighter.
+    With you, my heart feels home 💕<br><br>
+
+    No matter where life takes us,
+    my heart will always choose you ❤️
+    </p>
+
+    <h2>Happy Valentine’s Day 🌹</h2>
+    <p><strong>— Yours always,<br> Sitamma 💖</strong></p>
+
+    <button class="yes" onclick="finalPage()">One Last Thing 💕</button>
+  `;
+}
+
+// 💖 FINAL PAGE
+function finalPage() {
+  card.innerHTML = `
+    <h1>💖 Forever Us 💖</h1>
+    <p>
+    You choosing “Yes” today
+    means choosing love, respect,
+    families, and a lifetime of togetherness 🥹<br><br>
+
+    Thank you for being you.
+    Thank you for being mine ❤️
+    </p>
+
+    <h2>💑 Always & Forever 💑</h2>
+  `;
+}
+
+// 💕 Floating hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.top = window.innerHeight + "px";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}, 800);
+</script>
+</body>
+</html>
